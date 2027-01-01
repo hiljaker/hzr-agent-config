@@ -30,7 +30,7 @@ function exists(relative) {
 }
 
 function read(relative) {
-  return fs.readFileSync(path.join(root, relative), 'utf8');
+  return fs.readFileSync(path.join(root, relative), 'utf8').replace(/\r\n/g, '\n');
 }
 
 function walk(dirPath) {
@@ -106,7 +106,7 @@ check(
 
 const ownSkill = path.join(root, 'skills', 'e2e-devops', 'SKILL.md');
 if (pathExists(ownSkill)) {
-  const text = fs.readFileSync(ownSkill, 'utf8');
+  const text = read('skills/e2e-devops/SKILL.md');
   check(text.startsWith('---\n'), 'skills/e2e-devops/SKILL.md punya frontmatter', 'skills/e2e-devops/SKILL.md tanpa frontmatter');
   check(/^name:\s*e2e-devops\s*$/m.test(text), 'skill e2e-devops: name benar', 'skill e2e-devops: name tidak cocok');
   check(/^description:\s*\S/m.test(text), 'skill e2e-devops: description ada', 'skill e2e-devops: description hilang');
@@ -146,11 +146,18 @@ for (const name of commandFiles) {
 
 // syntax checks
 function checkSyntax(command, args) {
-  if (!whichSync(command, process.env)) {
+  const isExecutablePath = command.includes('/') || command.includes('\\');
+  const available = isExecutablePath
+    ? pathExists(command)
+    : Boolean(whichSync(command, process.env));
+  if (!available) {
     console.log(`INFO  ${command} tidak tersedia; cek sintaks ${args[args.length - 1]} dilewati`);
     return false;
   }
   const result = runCommand(command, args);
+  if (result.error) {
+    console.log(`INFO  ${command} gagal dijalankan: ${result.error.message}`);
+  }
   return result.status === 0;
 }
 
