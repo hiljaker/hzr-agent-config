@@ -12,10 +12,18 @@ function tail(text, limit = 1600) {
   return clean.slice(clean.length - limit);
 }
 
+export function cbmBinDir(env = process.env) {
+  const dataHome = env.XDG_DATA_HOME || path.join(homeDir(env), '.local', 'share');
+  return path.join(dataHome, 'hzr-agent-config', 'bin');
+}
+
 export function findCbmBinary(env = process.env) {
   const found = whichSync('codebase-memory-mcp', env);
   if (found) return found;
   const home = homeDir(env);
+  const binaryName = process.platform === 'win32' ? 'codebase-memory-mcp.exe' : 'codebase-memory-mcp';
+  const managed = path.join(cbmBinDir(env), binaryName);
+  if (pathExists(managed)) return managed;
   const candidates = [];
   if (process.platform === 'win32') {
     if (env.LOCALAPPDATA) {
@@ -83,10 +91,11 @@ export async function installCodebaseMemory({ env, name, mcpCatalog, state, stat
   let preExistingBinary = false;
 
   if (!binaryPath) {
+    const installDir = cbmBinDir(env);
     const url = process.platform === 'win32'
       ? mcpCatalog.installScripts.win32
       : mcpCatalog.installScripts.posix;
-    log(`Mengunduh installer resmi codebase-memory-mcp (--skip-config)...`);
+    log(`Mengunduh installer resmi codebase-memory-mcp (--skip-config --dir=${installDir})...`);
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`gagal mengunduh ${url}: HTTP ${response.status}`);
@@ -95,11 +104,20 @@ export async function installCodebaseMemory({ env, name, mcpCatalog, state, stat
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hzr-cbm-'));
     const scriptPath = path.join(tempDir, process.platform === 'win32' ? 'install.ps1' : 'install.sh');
     try {
+      fs.mkdirSync(installDir, { recursive: true, mode: 0o755 });
+      if (process.platform !== 'win32') {
+        try {
+          fs.chmodSync(installDir, 0o755);
+          fs.chmodSync(path.dirname(installDir), 0o755);
+        } catch (error) {
+          warnings.push(`Gagal mengatur permission ${installDir}: ${error.message}`);
+        }
+      }
       fs.writeFileSync(scriptPath, script, { mode: 0o700 });
       const command = process.platform === 'win32' ? 'powershell.exe' : 'bash';
       const args = process.platform === 'win32'
-        ? ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, '--skip-config']
-        : [scriptPath, '--skip-config'];
+        ? ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, '--skip-config', `--dir=${installDir}`]
+        : [scriptPath, '--skip-config', `--dir=${installDir}`];
       const result = runCommand(command, args, { env });
       if (result.error || result.status !== 0) {
         const combined = `${result.stdout}\n${result.stderr}`;
@@ -110,7 +128,7 @@ export async function installCodebaseMemory({ env, name, mcpCatalog, state, stat
     }
     binaryPath = findCbmBinary(env);
     if (!binaryPath) {
-      throw new Error('codebase-memory-mcp terpasang tetapi binary tidak ditemukan di PATH, ~/.local/bin, atau lokasi default Windows.');
+      throw new Error(`codebase-memory-mcp terpasang tetapi binary tidak ditemukan di PATH, ${installDir}, ~/.local/bin, atau lokasi default Windows.`);
     }
     installedByUs = true;
     preExistingBinary = false;

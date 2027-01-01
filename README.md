@@ -24,7 +24,7 @@ Repo ini hanya menyimpan config, katalog metadata, dan satu skill milik sendiri.
 | `copywriting` | coreyhaines31/marketingskills | 1 | `copywriting` |
 | `e2e-devops` | milik repo ini | 1 | siklus DevOps end-to-end |
 
-- **`codebase-memory-mcp` (opsional, default aktif bila OpenCode dipilih):** binary resmi dipasang dengan `--skip-config`, lalu didaftarkan lewat `opencode mcp add`.
+- **`codebase-memory-mcp` (opsional, default aktif bila OpenCode dipilih):** bila belum ada binary di PATH, binary resmi dipasang dengan `--skip-config` ke direktori khusus `~/.local/share/hzr-agent-config/bin` (atau `$XDG_DATA_HOME/hzr-agent-config/bin`), lalu didaftarkan lewat `opencode mcp add` dengan path absolut. Direktori khusus ini menghindari `~/.local/bin` yang group-writable (0775) ditolak oleh installer upstream.
 
 Agent target yang dikenali: `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `windsurf`, `cline`, `roo`, `amp`, `antigravity`, `antigravity-cli`, `droid`, `kiro-cli`, `openhands`, `qwen-code`, `kilo`, `augment`.
 
@@ -133,7 +133,7 @@ node --test tests/unit.test.mjs
 - Repo ini tidak menyimpan kredensial. Autentikasi provider dilakukan lokal di OpenCode (mis. `/connect`).
 - Installer menjalankan kode dari pihak ketiga: `npx skills@1.13.1`, repo skill sumber, dan installer resmi `codebase-memory-mcp`. Audit `skills` CLI dijalankan secara default; `--skip-audit` melewatinya.
 - Sebagian skill berisi script yang dijalankan agent saat skill dipakai. Tinjau skill sebelum menggunakannya di lingkungan sensitif.
-- Untuk `codebase-memory-mcp`, installer upstream hanya dipakai untuk memasang binary (`--skip-config`); config, skill, hook, dan `AGENTS.md` milik CBM tidak ditulis.
+- Untuk `codebase-memory-mcp`, installer upstream hanya dipakai untuk memasang binary (`--skip-config --dir=<dir khusus>`); config, skill, hook, dan `AGENTS.md` milik CBM tidak ditulis.
 
 ## Struktur repo
 

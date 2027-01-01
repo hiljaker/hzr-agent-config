@@ -22,7 +22,7 @@ import {
   parseJsonc,
   removeJsonProperty,
 } from '../scripts/lib/jsonc.mjs';
-import { removeMcpEntryFromText } from '../scripts/lib/mcp.mjs';
+import { cbmBinDir, removeMcpEntryFromText } from '../scripts/lib/mcp.mjs';
 import {
   canonicalSkillsDir,
   repoRoot,
@@ -254,6 +254,17 @@ test('backup manager moves collisions, records state and restores them', () => {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('cbmBinDir uses dedicated data dir and honors XDG_DATA_HOME', () => {
+  assert.equal(
+    cbmBinDir({ HOME: '/h' }),
+    path.join('/h', '.local', 'share', 'hzr-agent-config', 'bin'),
+  );
+  assert.equal(
+    cbmBinDir({ HOME: '/h', XDG_DATA_HOME: '/x' }),
+    path.join('/x', 'hzr-agent-config', 'bin'),
+  );
 });
 
 test('node version gate accepts 22.20+ and rejects older', () => {

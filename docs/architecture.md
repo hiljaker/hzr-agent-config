@@ -41,7 +41,7 @@
    - OpenCode: backup file terkelola yang bukan milik kita, salin file repo, seed `opencode.jsonc` hanya bila belum ada. File yang sebelumnya sudah dikelola ditimpa tanpa backup baru.
    - Skill eksternal: backup target yang akan tertimpa (kanonik dan agent non-universal terpilih), lalu satu panggilan `skills add <repo> --skill <selector> -g -a ... -y --no-telemetry`. Setelah sukses, verifikasi `SKILL.md` ada untuk tiap nama dan pastikan link agent non-universal ada.
    - Skill lokal `e2e-devops`: backup target, salin ke `~/.agents/skills/e2e-devops`, lalu symlink/junction (fallback copy) ke agent non-universal.
-   - MCP: unduh installer resmi, jalankan dengan `--skip-config`, cari binary, lalu `opencode mcp add <name> --global -- <binary>` bila belum terdaftar.
+   - MCP: bila belum ada binary yang ditemukan (PATH, lalu `~/.local/share/hzr-agent-config/bin` atau `$XDG_DATA_HOME/hzr-agent-config/bin`, lalu lokasi legacy), unduh installer resmi, siapkan direktori khusus tersebut (mode 0755), jalankan dengan `--skip-config --dir=<direktori>`, cari binary, lalu `opencode mcp add <name> --global -- <binary>` (path absolut) bila belum terdaftar. Direktori khusus menghindari penolakan installer upstream saat `~/.local/bin` group-writable (0775).
 8. Simpan state dan cetak ringkasan. Kegagalan sebagian tidak membatalkan bagian yang sudah sukses; exit code 1.
 
 ## State
@@ -106,5 +106,6 @@ Lokasi default: `~/.config/hzr-agent-config/state.json` (atau `$XDG_CONFIG_HOME/
 - Lock global `skills` (`~/.agents/.skill-lock.json`) tidak dipulihkan untuk skill yang sebelumnya sudah ada dan tertimpa.
 - `opencode mcp remove` tidak ada di OpenCode v2; uninstall menghapus member `mcp.servers.<name>` dari `opencode.jsonc` memakai parser JSONC kecil yang mempertahankan komentar.
 - Binary CBM yang sebelumnya sudah ada tidak dihapus/di-update.
+- Installer upstream `codebase-memory-mcp` menolak direktori install yang group/world-writable; karena itu CBM yang dipasang installer ini diletakkan di `~/.local/share/hzr-agent-config/bin` (atau `$XDG_DATA_HOME/hzr-agent-config/bin`) dengan mode 0755, bukan di `~/.local/bin`. Binary di lokasi lama tetap dideteksi bila sudah ada.
 - Bootstrap remote mengandalkan `curl`/`tar` (Unix) atau `Invoke-WebRequest`/`Expand-Archive` (Windows). `install.sh` membutuhkan bash 3.2+ (macOS default) dan tidak memakai fitur bash 4.
 - `scripts/install.ps1` dan skrip PowerShell lain ditulis untuk PowerShell 5.1+ dan PowerShell 7+, tetapi verifikasi otomatis di CI bergantung pada runner Windows.
