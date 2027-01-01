@@ -1,0 +1,141 @@
+[
+  {
+    "id": "opencode",
+    "label": "OpenCode",
+    "fullConfig": true,
+    "detect": [
+      { "env": "OPENCODE_CONFIG_DIR" },
+      { "env": "XDG_CONFIG_HOME", "append": "opencode" },
+      { "home": ".config/opencode" }
+    ],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "claude-code",
+    "label": "Claude Code",
+    "fullConfig": false,
+    "detect": [{ "env": "CLAUDE_CONFIG_DIR" }, { "home": ".claude" }],
+    "skillsDir": {
+      "env": "CLAUDE_CONFIG_DIR",
+      "append": "skills",
+      "fallbackHome": ".claude/skills"
+    }
+  },
+  {
+    "id": "codex",
+    "label": "Codex",
+    "fullConfig": false,
+    "detect": [{ "env": "CODEX_HOME" }, { "home": ".codex" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "cursor",
+    "label": "Cursor",
+    "fullConfig": false,
+    "detect": [{ "home": ".cursor" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "gemini-cli",
+    "label": "Gemini CLI",
+    "fullConfig": false,
+    "detect": [{ "home": ".gemini" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "github-copilot",
+    "label": "GitHub Copilot",
+    "fullConfig": false,
+    "detect": [{ "home": ".copilot" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "windsurf",
+    "label": "Windsurf",
+    "fullConfig": false,
+    "detect": [{ "home": ".codeium/windsurf" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "cline",
+    "label": "Cline",
+    "fullConfig": false,
+    "detect": [{ "home": ".cline" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "roo",
+    "label": "Roo Code",
+    "fullConfig": false,
+    "detect": [{ "home": ".roo" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "amp",
+    "label": "Amp",
+    "fullConfig": false,
+    "detect": [{ "home": ".config/amp" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "antigravity",
+    "label": "Google Antigravity",
+    "fullConfig": false,
+    "detect": [
+      { "home": ".gemini/antigravity" },
+      { "home": ".gemini/antigravity-ide" },
+      { "home": ".gemini/config/config.json" },
+      { "home": ".gemini/config/skills" }
+    ],
+    "skillsDir": { "home": ".gemini/config/skills" }
+  },
+  {
+    "id": "antigravity-cli",
+    "label": "Google Antigravity CLI",
+    "fullConfig": false,
+    "detect": [{ "home": ".gemini/antigravity-cli" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "droid",
+    "label": "Droid",
+    "fullConfig": false,
+    "detect": [{ "home": ".factory" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "kiro-cli",
+    "label": "Kiro CLI",
+    "fullConfig": false,
+    "detect": [{ "home": ".kiro" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "openhands",
+    "label": "OpenHands",
+    "fullConfig": false,
+    "detect": [{ "home": ".openhands" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "qwen-code",
+    "label": "Qwen Code",
+    "fullConfig": false,
+    "detect": [{ "env": "QWEN_HOME" }, { "home": ".qwen" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "kilo",
+    "label": "Kilo Code",
+    "fullConfig": false,
+    "detect": [{ "home": ".kilo" }, { "home": ".kilocode" }],
+    "skillsDir": "canonical"
+  },
+  {
+    "id": "augment",
+    "label": "Augment",
+    "fullConfig": false,
+    "detect": [{ "home": ".augment" }],
+    "skillsDir": "canonical"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "hzr-agent-config",
+  "repository": "hiljaker/hzr-agent-config",
+  "description": "Personal agent config: OpenCode agents/commands plus skills installed directly from their sources.",
+  "defaultRef": "main",
+  "node": ">=22.20.0",
+  "skillsCliVersion": "1.13.1",
+  "catalog": {
+    "sources": "catalog/sources.json",
+    "agents": "catalog/agents.json",
+    "mcp": "catalog/mcp.json"
+  },
+  "opencode": {
+    "managedFiles": ["AGENTS.md", "cli.json"],
+    "managedDirectories": ["agents", "commands"],
+    "seedFiles": ["opencode.jsonc"]
+  }
+}

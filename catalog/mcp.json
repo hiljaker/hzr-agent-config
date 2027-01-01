@@ -1,0 +1,10 @@
+{
+  "id": "codebase-memory-mcp",
+  "label": "codebase-memory-mcp",
+  "description": "MCP server knowledge graph codebase (DeusData/codebase-memory-mcp)",
+  "repository": "DeusData/codebase-memory-mcp",
+  "installScripts": {
+    "posix": "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.sh",
+    "win32": "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.ps1"
+  }
+}

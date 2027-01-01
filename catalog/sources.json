@@ -1,0 +1,101 @@
+[
+  {
+    "id": "security",
+    "label": "security-audit (Cloudflare)",
+    "description": "Audit keamanan kode dan API",
+    "kind": "skills-cli",
+    "source": "cloudflare/security-audit-skill",
+    "selector": "security-audit",
+    "expected": 1
+  },
+  {
+    "id": "react",
+    "label": "vercel-react-best-practices",
+    "description": "Performa dan praktik React/Next.js",
+    "kind": "skills-cli",
+    "source": "vercel-labs/agent-skills",
+    "selector": "vercel-react-best-practices",
+    "expected": 1
+  },
+  {
+    "id": "tanstack",
+    "label": "tanstack-query-best-practices",
+    "description": "TanStack Query",
+    "kind": "skills-cli",
+    "source": "DeckardGer/tanstack-agent-skills",
+    "selector": "tanstack-query-best-practices",
+    "expected": 1
+  },
+  {
+    "id": "nestjs",
+    "label": "nestjs-*",
+    "description": "Delapan skill NestJS (tanpa update-docs)",
+    "kind": "skills-cli",
+    "source": "amirtaherkhani/nestjs-skills",
+    "selector": "nestjs-*",
+    "expected": 8
+  },
+  {
+    "id": "golang",
+    "label": "golang-*",
+    "description": "Seluruh skill Go dari samber",
+    "kind": "skills-cli",
+    "source": "samber/cc-skills-golang",
+    "selector": "*",
+    "expected": 46
+  },
+  {
+    "id": "docker",
+    "label": "docker skills",
+    "description": "Seluruh skill Docker",
+    "kind": "skills-cli",
+    "source": "docker/skills",
+    "selector": "*",
+    "expected": 11
+  },
+  {
+    "id": "bughunter",
+    "label": "Claude-BugHunter",
+    "description": "Bug bounty, red team, dan security testing",
+    "kind": "skills-cli",
+    "source": "elementalsouls/Claude-BugHunter",
+    "selector": "*",
+    "expected": 88
+  },
+  {
+    "id": "impeccable",
+    "label": "impeccable",
+    "description": "Desain dan review UI/frontend",
+    "kind": "skills-cli",
+    "source": "pbakaus/impeccable",
+    "selector": "impeccable",
+    "expected": 1
+  },
+  {
+    "id": "docs",
+    "label": "doc-coauthoring",
+    "description": "Menulis dokumen dan spesifikasi",
+    "kind": "skills-cli",
+    "source": "anthropics/skills",
+    "selector": "doc-coauthoring",
+    "expected": 1
+  },
+  {
+    "id": "copywriting",
+    "label": "copywriting",
+    "description": "Copy halaman, produk, dan antarmuka",
+    "kind": "skills-cli",
+    "source": "coreyhaines31/marketingskills",
+    "selector": "copywriting",
+    "expected": 1
+  },
+  {
+    "id": "e2e-devops",
+    "label": "e2e-devops",
+    "description": "Skill milik sendiri: siklus DevOps end-to-end",
+    "kind": "local",
+    "path": "skills/e2e-devops",
+    "selector": "e2e-devops",
+    "expected": 1
+  }
+]

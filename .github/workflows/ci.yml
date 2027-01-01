@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: node --test tests/unit.test.mjs
+      - name: Doctor
+        run: node scripts/doctor.mjs
+      - name: Dry run (bash)
+        if: runner.os != 'Windows'
+        run: ./install.sh --agents opencode --yes --dry-run
+        env:
+          HOME: ${{ runner.temp }}
+      - name: Dry run (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $errors = $null
+          foreach ($file in 'install.ps1', 'uninstall.ps1', 'doctor.ps1') {
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { $errors | Format-List; exit 1 }
+          }
+          ./install.ps1 -Agents opencode -Yes -DryRun
